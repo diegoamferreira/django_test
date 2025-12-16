@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Create Enrollment</title>
+    <style>
+      .free-indicator {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        font-weight: bold;
+      }
+      .free-yes {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      .free-no {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      .free-hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Create Enrollment</h1>
+
+    {% if form.errors %}
+    <div style="color: red; background: #ffcccc; padding: 10px; margin: 10px 0">
+      <strong>Errors:</strong>
+      <ul>
+        {% for field, errors in form.errors.items %} {% for error in errors %}
+        <li>{{ error }}</li>
+        {% endfor %} {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div id="free-indicator" class="free-indicator free-hidden"></div>
+
+    <form method="post">
+      {% csrf_token %} {{ form.as_p }}
+      <button type="submit">Enroll</button>
+    </form>
+    <p><a href="{% url 'students:enrollment_list' %}">Back to list</a></p>
+
+    <script>
+      // Dados dos alunos passados do Django
+      const studentsData = {{ students_data|safe }};
+
+      // Pega o select do student
+      const studentSelect = document.querySelector('#id_student');
+      const freeIndicator = document.querySelector('#free-indicator');
+
+      function checkIfFree() {
+        const studentId = studentSelect.value;
+
+        if (!studentId) {
+          freeIndicator.className = 'free-indicator free-hidden';
+          return;
+        }
+
+        const student = studentsData[studentId];
+        if (student) {
+          const firstName = student.first_name;
+          const firstLetter = firstName.charAt(0).toUpperCase();
+
+          if (firstLetter === 'A') {
+            freeIndicator.className = 'free-indicator free-yes';
+            freeIndicator.textContent = '✓ This enrollment will be free!';
+          } else {
+            freeIndicator.className = 'free-indicator free-no';
+            freeIndicator.textContent = '✗ This enrollment is not free.';
+          }
+        }
+      }
+
+      // Verifica quando o usuário seleciona um aluno
+      studentSelect.addEventListener('change', checkIfFree);
+
+      // Verifica ao carregar a página (se houver valor pré-selecionado)
+      checkIfFree();
+    </script>
+  </body>
+</html>

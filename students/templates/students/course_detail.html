@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ course.name }}</title>
+  </head>
+  <body>
+    <h1>{{ course.name }}</h1>
+    <p>Created at: {{ course.created_at|date:"d/m/Y H:i" }}</p>
+
+    <h2>Students Enrolled</h2>
+    <ul>
+      {% for enrollment in course.enrollments.all %}
+      <li>
+        {{ enrollment.student }} - Enrolled on: {{
+        enrollment.enrolled_on|date:"d/m/Y" }} (Free: {{ enrollment.is_free }})
+      </li>
+      {% empty %}
+      <li>No students enrolled yet.</li>
+      {% endfor %}
+    </ul>
+
+    <p>
+      <a href="{% url 'students:course_edit' course.id %}">Edit</a> |
+      <a href="{% url 'students:course_list' %}">Back to list</a>
+    </p>
+  </body>
+</html>

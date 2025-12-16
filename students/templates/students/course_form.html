@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      {% if form.instance.pk %}Edit Course{% else %}Create Course{% endif %}
+    </title>
+  </head>
+  <body>
+    <h1>
+      {% if form.instance.pk %}Edit Course{% else %}Create Course{% endif %}
+    </h1>
+    <form method="post">
+      {% csrf_token %} {{ form.as_p }}
+      <button type="submit">Save</button>
+    </form>
+    <p><a href="{% url 'students:course_list' %}">Back to list</a></p>
+  </body>
+</html>
