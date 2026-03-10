@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Delete Enrollment</title>
+</head>
+
+<body>
+    <h1>Delete Enrollment</h1>
+    <p>Are you sure you want to delete the enrollment for "{{ object.student }}" from {{ object.enrollment_date }}?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirm Delete</button>
+    </form>
+    <p>
+        <a href="{% url 'students:list' %}">Cancel</a>
+    </p>
+</body>
+
+</html>

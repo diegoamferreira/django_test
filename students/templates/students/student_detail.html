@@ -1,17 +1,33 @@
 <!doctype html>
 <html>
+
 <head>
     <meta charset="utf-8">
     <title>Student</title>
-    </head>
+</head>
+
 <body>
-<h1>{{ student.first_name }} {{ student.last_name }}</h1>
-<p>Email: {{ student.email }}</p>
-<p>Enrollment date: {{ student.enrollment_date }}</p>
-<p>Active: {{ student.active }}</p>
-<p>
-    <a href="{% url 'students:edit' student.id %}">Edit</a> |
-    <a href="{% url 'students:list' %}">Back to list</a>
-</p>
+    <h1>{{ student.first_name }} {{ student.last_name }}</h1>
+    <p>Email: {{ student.email }}</p>
+
+    <h2>Matrículas</h2>
+    <p><a href="{% url 'students:enrollment_create' %}?student_id={{ student.id }}">Add Enrollment</a></p>
+    {% for enrollment in enrollments %}
+    <p>Data da matrícula: {{ enrollment.enrollment_date }}</p>
+    <p>Ativo: {{ enrollment.active }}</p>
+    <p>
+        <a href="{% url 'students:enrollment_edit' enrollment.id %}">Edit Enrollment</a> |
+        <a href="{% url 'students:enrollment_delete' enrollment.id %}">Delete Enrollment</a>
+    </p>
+    <hr>
+    {% empty %}
+    <p>No enrollments found.</p>
+    {% endfor %}
+
+    <p>
+        <a href="{% url 'students:edit' student.id %}">Edit</a> |
+        <a href="{% url 'students:list' %}">Back to list</a>
+    </p>
 </body>
+
 </html>

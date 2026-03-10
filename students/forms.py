@@ -1,8 +1,17 @@
 from django import forms
-from .models import Student
+from .models import Student, Enrollment
 
 
 class StudentForm(forms.ModelForm):
     class Meta:
         model = Student
-        fields = ['first_name', 'last_name', 'email', 'enrollment_date', 'active']
+        fields = ['first_name', 'last_name', 'email']
+
+
+class EnrollmentForm(forms.ModelForm):
+    class Meta:
+        model = Enrollment
+        fields = ['student', 'enrollment_date', 'active']
+        widgets = {
+            'enrollment_date': forms.DateInput(attrs={'type': 'date'}),
+        }
